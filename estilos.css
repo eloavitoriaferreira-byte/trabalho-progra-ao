@@ -1,0 +1,103 @@
+/* Estilo Global */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f4f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Container com perspectiva 3D */
+.flashcard-container {
+  width: 320px;
+  height: 220px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+/* Elemento do Card */
+.flashcard {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease-in-out;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Rotação ao passar o mouse */
+.flashcard-container:hover .flashcard {
+  transform: rotateY(180deg);
+}
+
+/* Estilo comum para as faces */
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* Frente */
+.card-front {
+  background: linear-gradient(135deg, #ff9a9e, #fecfef);
+  color: #721c24;
+}
+
+.card-front h2 {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  background-color: rgba(255, 255, 255, 0.6);
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+
+.card-front p {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Verso */
+.card-back {
+  background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+  color: #0c5460;
+  transform: rotateY(180deg);
+}
+
+.card-back h2 {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  background-color: rgba(255, 255, 255, 0.6);
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+
+.card-back p {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Dica de navegação */
+.hint {
+  position: absolute;
+  bottom: 10px;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
